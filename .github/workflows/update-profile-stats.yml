@@ -8,6 +8,7 @@ on:
       - "README.md"
       - "README.ru.md"
       - ".github/workflows/update-profile-stats.yml"
+      - "assets/total-project-stars.svg"
   schedule:
     - cron: "0 */2 * * *"
   workflow_dispatch:
