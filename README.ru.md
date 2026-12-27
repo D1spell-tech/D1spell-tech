@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/D1spell-tech?tab=repositories">
-    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FD1spell-tech%2FD1spell-tech%2Fmain%2Fassets%2Ftotal-project-stars.json&style=flat-square" alt="Суммарные звёзды Weboscope и AndroVanta" />
+    <img src="assets/total-project-stars.svg" alt="Суммарные звёзды Weboscope и AndroVanta" />
   </a>
 </p>
 
