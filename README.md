@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/D1spell-tech?tab=repositories">
-    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FD1spell-tech%2FD1spell-tech%2Fmain%2Fassets%2Ftotal-project-stars.json&style=flat-square" alt="Combined stars across Weboscope and droid-tune" />
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FD1spell-tech%2FD1spell-tech%2Fmain%2Fassets%2Ftotal-project-stars.json&style=flat-square" alt="Combined stars across Weboscope and AndroVanta" />
   </a>
 </p>
 
@@ -59,9 +59,9 @@ Four merged pull requests covering Android ABI support, persistent debug diagnos
 
 An Android app for managing rooted LG webOS TVs over a local network, with remote control, SSH access, file management and system tools.
 
-### [droid-tune](https://github.com/D1spell-tech/droid-tune)
+### [AndroVanta](https://github.com/D1spell-tech/androvanta)
 
-An experimental ADB-based Android diagnostics and tuning toolkit, primarily focused on Xiaomi devices running HyperOS.
+An Android diagnostics, debloating and system-tuning project with a native Android app and a cross-platform CLI. The Android app foundation is currently read-only, while CLI operations remain gated to the validated device profile.
 
 ## 📊 GitHub Statistics
 
@@ -70,8 +70,8 @@ An experimental ADB-based Android diagnostics and tuning toolkit, primarily focu
 </p>
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=D1spell-tech&theme=tokyonight" alt="Top languages by repository" width="49%" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=D1spell-tech&theme=tokyonight" alt="Top languages by commit contributions" width="49%" />
+  <img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Top languages by repository" width="49%" />
+  <img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Top languages by commit contributions" width="49%" />
 </p>
 
 ## 📫 Contact
