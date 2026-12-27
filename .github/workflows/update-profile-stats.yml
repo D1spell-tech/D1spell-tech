@@ -9,7 +9,7 @@ on:
       - "README.ru.md"
       - ".github/workflows/update-profile-stats.yml"
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,7 +38,17 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
-      - name: Calculate combined stars for Weboscope and droid-tune
+      - name: Generate repository and commit language cards
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: tokyonight
+          TIME_ZONE: Europe/Amsterdam
+          AUTO_PUSH: false
+
+      - name: Calculate combined stars for Weboscope and AndroVanta
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO_OWNER: ${{ github.repository_owner }}
@@ -46,8 +56,8 @@ jobs:
           set -euo pipefail
 
           weboscope_stars="$(gh api "repos/${GH_REPO_OWNER}/weboscope" --jq '.stargazers_count')"
-          droid_tune_stars="$(gh api "repos/${GH_REPO_OWNER}/droid-tune" --jq '.stargazers_count')"
-          total_stars="$((weboscope_stars + droid_tune_stars))"
+          androvanta_stars="$(gh api "repos/${GH_REPO_OWNER}/androvanta" --jq '.stargazers_count')"
+          total_stars="$((weboscope_stars + androvanta_stars))"
 
           jq -n \
             --arg stars "$total_stars" \
@@ -60,7 +70,7 @@ jobs:
             }' > assets/total-project-stars.json
 
           echo "Weboscope stars: $weboscope_stars"
-          echo "droid-tune stars: $droid_tune_stars"
+          echo "AndroVanta stars: $androvanta_stars"
           echo "Combined project stars: $total_stars"
 
       - name: Commit updated statistics
@@ -69,7 +79,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add profile/github-stats.svg assets/total-project-stars.json
+          git add profile/github-stats.svg \
+            profile-summary-card-output/tokyonight/1-repos-per-language.svg \
+            profile-summary-card-output/tokyonight/2-most-commit-language.svg \
+            assets/total-project-stars.json
 
           if git diff --cached --quiet; then
             echo "Statistics are already up to date."
