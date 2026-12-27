@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/D1spell-tech?tab=repositories">
-    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FD1spell-tech%2FD1spell-tech%2Fmain%2Fassets%2Ftotal-project-stars.json&style=flat-square" alt="Суммарные звёзды Weboscope и droid-tune" />
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FD1spell-tech%2FD1spell-tech%2Fmain%2Fassets%2Ftotal-project-stars.json&style=flat-square" alt="Суммарные звёзды Weboscope и AndroVanta" />
   </a>
 </p>
 
@@ -59,9 +59,9 @@
 
 Android-приложение для управления rooted LG webOS TV по локальной сети: пульт, SSH-доступ, работа с файлами и системные инструменты.
 
-### [droid-tune](https://github.com/D1spell-tech/droid-tune)
+### [AndroVanta](https://github.com/D1spell-tech/androvanta)
 
-Экспериментальный набор инструментов для диагностики и настройки Android через ADB, в первую очередь ориентированный на устройства Xiaomi с HyperOS.
+Проект для диагностики, debloat и настройки Android с нативным Android-приложением и кроссплатформенным CLI. Текущая основа Android-приложения работает только на чтение, а операции CLI ограничены проверенным профилем устройства.
 
 ## 📊 Статистика GitHub
 
@@ -70,8 +70,8 @@ Android-приложение для управления rooted LG webOS TV по
 </p>
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=D1spell-tech&theme=tokyonight" alt="Языки по репозиториям" width="49%" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=D1spell-tech&theme=tokyonight" alt="Языки по коммитам" width="49%" />
+  <img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Языки по репозиториям" width="49%" />
+  <img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Языки по коммитам" width="49%" />
 </p>
 
 ## 📫 Контакты
