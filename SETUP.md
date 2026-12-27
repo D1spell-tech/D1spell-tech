@@ -1,22 +1,25 @@
-# Profile README setup
+# Profile README automation
 
-The profile repository already exists: https://github.com/D1spell-tech/D1spell-tech
+Profile repository: https://github.com/D1spell-tech/D1spell-tech
 
-Copy these files into its default branch:
+## Automatically updated statistics
 
-- Replace the existing `README.md` with this draft.
-- Add `README.ru.md`.
-- Add `assets/profile-banner.png`.
+The workflow at `.github/workflows/update-profile-stats.yml` updates these assets:
 
-No GitHub Actions workflow or personal access token is required for the selected hosted counters and cards:
+- `profile/github-stats.svg`: a locally stored GitHub Stats card, including the overall rank. It is generated daily and when the profile README or workflow changes.
+- `assets/total-project-stars.json`: the combined star count for the two projects highlighted on the profile: `D1spell-tech/weboscope` and `D1spell-tech/droid-tune`. Shields.io renders this JSON as one badge.
 
-- Profile views: Komarev Profile Views Counter.
-- Project stars: Shields.io GitHub Stars badges.
-- Overall stats/rank: github-readme-stats.
-- Repository and commit language cards: GitHub Profile Summary Cards.
+The two language cards in the README continue to use GitHub Profile Summary Cards:
 
-The hosted GitHub Profile Summary Cards API aggregates up to its top 100 repositories by stars. Its current documentation describes `most-commit-language` as a commit-language card and supports repositories owned by other users in its exclusion list, so it is suitable as a lightweight view of public commit contributions. If the account later grows beyond that coverage or exact completeness becomes important, move card generation into GitHub Actions using the project's own token-based workflow.
+- `repos-per-language`: language distribution in repositories.
+- `most-commit-language`: language distribution across commit contributions.
 
-The Profile Views Counter counts image requests/page hits, not unique visitors. All external badge/card images are third-party hosted services and may be cached, rate-limited or temporarily unavailable.
+## Profile visitors
 
-No changes have been pushed to GitHub by preparing this draft.
+A reliable unique-visitor counter is not available for GitHub profile README images. GitHub proxies README images through Camo, so external counter services cannot see the original visitor IP address or browser. A badge such as Komarev therefore counts image requests/page views, not unique people.
+
+To avoid presenting page views as unique visitors, no profile-view counter is included.
+
+## Manual update
+
+Open the repository's **Actions** tab, select **Update profile statistics**, and choose **Run workflow** to refresh the cards and project-star total manually.
