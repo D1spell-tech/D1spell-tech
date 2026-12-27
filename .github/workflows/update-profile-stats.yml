@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: profile-statistics
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update:
@@ -96,8 +96,7 @@ jobs:
             assets/total-project-stars.json \
             assets/total-project-stars.svg \
             profile-summary-card-output/tokyonight/1-repos-per-language.svg \
-            profile-summary-card-output/tokyonight/2-most-commit-language.svg \
-            assets/total-project-stars.json
+            profile-summary-card-output/tokyonight/2-most-commit-language.svg
 
           if git diff --cached --quiet; then
             echo "Statistics are already up to date."
