@@ -4,15 +4,16 @@ Profile repository: https://github.com/D1spell-tech/D1spell-tech
 
 ## Automatically updated statistics
 
-The workflow at `.github/workflows/update-profile-stats.yml` updates these assets:
+The workflow at `.github/workflows/update-profile-stats.yml` refreshes all locally stored profile statistics every **2 hours** and can also be started manually from the Actions tab.
 
-- `profile/github-stats.svg`: a locally stored GitHub Stats card, including the overall rank. It is generated daily and when the profile README or workflow changes.
-- `assets/total-project-stars.json`: the combined star count for the two projects highlighted on the profile: `D1spell-tech/weboscope` and `D1spell-tech/droid-tune`. Shields.io renders this JSON as one badge.
+It updates:
 
-The two language cards in the README continue to use GitHub Profile Summary Cards:
+- `profile/github-stats.svg`: GitHub statistics, including the overall rank.
+- `profile-summary-card-output/tokyonight/1-repos-per-language.svg`: language distribution across owned repositories.
+- `profile-summary-card-output/tokyonight/2-most-commit-language.svg`: language distribution across commit contributions, including public contributions to repositories owned by others.
+- `assets/total-project-stars.json`: combined star count for `D1spell-tech/weboscope` and `D1spell-tech/androvanta`.
 
-- `repos-per-language`: language distribution in repositories.
-- `most-commit-language`: language distribution across commit contributions.
+All three cards are generated in GitHub Actions and committed to this repository. This avoids depending on the public Vercel image endpoints for the statistics cards. The language-card action uses the built-in `GITHUB_TOKEN` and the workflow's `contents: write` permission; no separate token secret is configured.
 
 ## Profile visitors
 
@@ -22,4 +23,4 @@ To avoid presenting page views as unique visitors, no profile-view counter is in
 
 ## Manual update
 
-Open the repository's **Actions** tab, select **Update profile statistics**, and choose **Run workflow** to refresh the cards and project-star total manually.
+Open the repository's **Actions** tab, select **Update profile statistics**, and choose **Run workflow** to refresh all cards and the combined project-star total immediately.
