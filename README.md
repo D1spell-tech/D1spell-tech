@@ -13,12 +13,8 @@
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=D1spell-tech&label=PROFILE%20VIEWS&style=flat-square&color=7aa2f7&abbreviated=true" alt="Profile views" />
-  <a href="https://github.com/D1spell-tech/weboscope">
-    <img src="https://img.shields.io/github/stars/D1spell-tech/weboscope?label=Weboscope&logo=github&style=flat-square&color=7aa2f7" alt="Weboscope stars" />
-  </a>
-  <a href="https://github.com/D1spell-tech/droid-tune">
-    <img src="https://img.shields.io/github/stars/D1spell-tech/droid-tune?label=droid-tune&logo=github&style=flat-square&color=bb9af7" alt="droid-tune stars" />
+  <a href="https://github.com/D1spell-tech?tab=repositories">
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FD1spell-tech%2FD1spell-tech%2Fmain%2Fassets%2Ftotal-project-stars.json&style=flat-square" alt="Combined stars across Weboscope and droid-tune" />
   </a>
 </p>
 
@@ -70,7 +66,7 @@ An experimental ADB-based Android diagnostics and tuning toolkit, primarily focu
 ## 📊 GitHub Statistics
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=D1spell-tech&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true" alt="GitHub statistics and overall rank" />
+  <img src="profile/github-stats.svg" alt="GitHub statistics and overall rank" />
 </p>
 
 <p align="center">
