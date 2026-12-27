@@ -1,0 +1,80 @@
+name: Update profile statistics
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "README.md"
+      - "README.ru.md"
+      - ".github/workflows/update-profile-stats.yml"
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-statistics
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v6
+
+      - name: Create output directories
+        run: mkdir -p profile assets
+
+      - name: Generate GitHub stats card with overall rank
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=false&rank_icon=default
+          path: profile/github-stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Calculate combined stars for Weboscope and droid-tune
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+
+          weboscope_stars="$(gh api "repos/${GH_REPO_OWNER}/weboscope" --jq '.stargazers_count')"
+          droid_tune_stars="$(gh api "repos/${GH_REPO_OWNER}/droid-tune" --jq '.stargazers_count')"
+          total_stars="$((weboscope_stars + droid_tune_stars))"
+
+          jq -n \
+            --arg stars "$total_stars" \
+            '{
+              schemaVersion: 1,
+              label: "project stars",
+              message: $stars,
+              color: "7aa2f7",
+              namedLogo: "github"
+            }' > assets/total-project-stars.json
+
+          echo "Weboscope stars: $weboscope_stars"
+          echo "droid-tune stars: $droid_tune_stars"
+          echo "Combined project stars: $total_stars"
+
+      - name: Commit updated statistics
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add profile/github-stats.svg assets/total-project-stars.json
+
+          if git diff --cached --quiet; then
+            echo "Statistics are already up to date."
+            exit 0
+          fi
+
+          git commit -m "chore: update profile statistics"
+          git push
