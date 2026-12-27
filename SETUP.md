@@ -24,3 +24,8 @@ To avoid presenting page views as unique visitors, no profile-view counter is in
 ## Manual update
 
 Open the repository's **Actions** tab, select **Update profile statistics**, and choose **Run workflow** to refresh all cards and the combined project-star total immediately.
+
+
+## Combined project-stars badge
+
+The profile uses the repository-local `assets/total-project-stars.svg` image. The workflow queries the current star counts for Weboscope and AndroVanta through the GitHub API, adds them, and renders the total into the SVG. This avoids the third-party Shields.io dynamic endpoint in the README, so the badge is served directly from the profile repository like the other local SVG cards.
