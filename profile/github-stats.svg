@@ -1,15 +1,15 @@
 
       <svg
-        width="467"
-        height="200"
-        viewBox="0 0 467 200"
+        width="700"
+        height="237"
+        viewBox="0 0 700 237"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-labelledby="descId"
       >
         <title id="titleId">Igor&#39;s GitHub Stats, Rank: C+</title>
-        <desc id="descId">Total Stars Earned: 0, Total Commits  : 502, Total PRs: 28, Total Issues: 12, Contributed to (last year): 18</desc>
+        <desc id="descId">Total Stars Earned: 0, Total Commits  : 505, Total PRs: 28, Total Issues: 12, Contributed to (last year): 18</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 212.87721935421234;
+        stroke-dashoffset: 212.81577714815108;
       }
     }
   
@@ -117,7 +117,7 @@
           rx="4.5"
           height="99%"
           stroke="#e4e2e2"
-          width="466"
+          width="699"
           fill="#1a1b27"
           stroke-opacity="0"
         />
@@ -144,7 +144,7 @@
         >
           
     <g data-testid="rank-circle"
-          transform="translate(390.5, 50.5)">
+          transform="translate(623.5, 68.5)">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
         <circle class="rank-circle" cx="-10" cy="8" r="40" />
         <g class="rank-text">
@@ -171,7 +171,7 @@
         data-testid="stars"
       >0</text>
     </g>
-  </g><g transform="translate(0, 26)">
+  </g><g transform="translate(0, 32)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -184,9 +184,9 @@
         x="224.01"
         y="12.5"
         data-testid="commits"
-      >502</text>
+      >505</text>
     </g>
-  </g><g transform="translate(0, 52)">
+  </g><g transform="translate(0, 64)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -201,7 +201,7 @@
         data-testid="prs"
       >28</text>
     </g>
-  </g><g transform="translate(0, 78)">
+  </g><g transform="translate(0, 96)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -216,7 +216,7 @@
         data-testid="issues"
       >12</text>
     </g>
-  </g><g transform="translate(0, 104)">
+  </g><g transform="translate(0, 128)">
     <g class="stagger" style="animation-delay: 1050ms" transform="translate(25, 0)">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
