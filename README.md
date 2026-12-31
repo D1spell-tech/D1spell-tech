@@ -70,7 +70,15 @@ An Android diagnostics, debloating and reversible system-tuning project with a n
 ## 📊 GitHub Statistics
 
 <p align="center">
-  <img src="profile/github-stats.svg" alt="GitHub statistics and overall rank" width="33%" align="top" /><img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Top languages by repository" width="33%" align="top" /><img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Top languages by commit contributions" width="33%" align="top" />
+  <img src="profile/github-stats.svg" alt="GitHub statistics and overall rank" width="700" />
+</p>
+
+<p align="center">
+  <img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Top languages by repository" width="700" />
+</p>
+
+<p align="center">
+  <img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Top languages by commit contributions" width="700" />
 </p>
 
 ## 📫 Contact
