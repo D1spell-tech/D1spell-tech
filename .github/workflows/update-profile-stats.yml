@@ -34,7 +34,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=false&rank_icon=default&card_width=467&line_height=26
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=false&rank_icon=default&card_width=700&line_height=32
           path: profile/github-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -75,18 +75,14 @@ jobs:
                   raise SystemExit(f"Malformed SVG attribute: {name}")
               return tag[:start] + value + tag[end:]
 
-          if get_attr(opening_tag, "width") != "467":
+          if get_attr(opening_tag, "width") != "700":
               raise SystemExit(f"Unexpected GitHub Stats SVG width: {opening_tag}")
 
           viewbox = get_attr(opening_tag, "viewBox").split()
-          if len(viewbox) != 4 or viewbox[:3] != ["0", "0", "467"]:
+          if len(viewbox) != 4 or viewbox[:3] != ["0", "0", "700"]:
               raise SystemExit(f"Unexpected GitHub Stats SVG viewBox: {' '.join(viewbox)}")
 
-          opening_tag = set_attr(opening_tag, "height", "200")
-          opening_tag = set_attr(opening_tag, "viewBox", "0 0 467 200")
-          svg = opening_tag + svg[opening_end + 1 :]
-          path.write_text(svg, encoding="utf-8")
-          print(f"Normalized GitHub Stats card from {viewbox[3]}px to 200px high")
+          print(f"GitHub Stats card width verified: 700px; intrinsic height: {viewbox[3]}px")
           PY
 
       - name: Generate repository and commit language cards
@@ -122,15 +118,15 @@ jobs:
 
               inner_svg = match.group(1)
               path.write_text(
-                  '<svg xmlns="http://www.w3.org/2000/svg" width="467" height="200" '
-                  'viewBox="0 0 467 200" role="img">\n'
-                  '<rect x="0" y="0" width="467" height="200" rx="5" fill="#1a1b27"/>\n'
-                  '<svg x="63.5" y="0" width="340" height="200" viewBox="0 0 340 200">\n'
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="412" '
+                  'viewBox="0 0 700 412" role="img">\n'
+                  '<rect x="0" y="0" width="700" height="412" rx="7" fill="#1a1b27"/>\n'
+                  '<svg x="0" y="0" width="700" height="412" viewBox="0 0 340 200">\n'
                   + inner_svg
                   + '\n</svg>\n</svg>\n',
                   encoding="utf-8",
               )
-              print(f"Normalized {path} to 467x200")
+              print(f"Scaled {path} to 700x412 for vertical profile layout")
           PY
 
       - name: Calculate combined stars for all profile projects
