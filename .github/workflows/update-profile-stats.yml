@@ -34,7 +34,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=false&rank_icon=default
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=false&rank_icon=default&card_width=467&line_height=26
           path: profile/github-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -49,16 +49,51 @@ jobs:
           TIME_ZONE: Europe/Amsterdam
           AUTO_PUSH: false
 
-      - name: Calculate combined stars for Weboscope and AndroVanta
+      - name: Match language card dimensions to GitHub stats card
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          files = [
+              Path("profile-summary-card-output/tokyonight/1-repos-per-language.svg"),
+              Path("profile-summary-card-output/tokyonight/2-most-commit-language.svg"),
+          ]
+
+          for path in files:
+              source = path.read_text(encoding="utf-8")
+              match = re.fullmatch(r"\s*<svg\b[^>]*>(.*)</svg>\s*", source, flags=re.DOTALL)
+              if match is None:
+                  raise SystemExit(f"Could not parse generated SVG: {path}")
+
+              opening_tag = source[:source.find(">") + 1]
+              if 'width="340"' not in opening_tag or 'height="200"' not in opening_tag:
+                  raise SystemExit(f"Unexpected source dimensions in {path}: {opening_tag}")
+
+              inner_svg = match.group(1)
+              path.write_text(
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="467" height="200" '
+                  'viewBox="0 0 467 200" role="img">\n'
+                  '<rect x="0" y="0" width="467" height="200" rx="5" fill="#1a1b27"/>\n'
+                  '<svg x="63.5" y="0" width="340" height="200" viewBox="0 0 340 200">\n'
+                  + inner_svg
+                  + '\n</svg>\n</svg>\n',
+                  encoding="utf-8",
+              )
+              print(f"Normalized {path} to 467x200")
+          PY
+
+      - name: Calculate combined stars for all profile projects
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO_OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
 
+          gd_next_stars="$(gh api "repos/${GH_REPO_OWNER}/gd-next" --jq '.stargazers_count')"
           weboscope_stars="$(gh api "repos/${GH_REPO_OWNER}/weboscope" --jq '.stargazers_count')"
           androvanta_stars="$(gh api "repos/${GH_REPO_OWNER}/androvanta" --jq '.stargazers_count')"
-          total_stars="$((weboscope_stars + androvanta_stars))"
+          total_stars="$((gd_next_stars + weboscope_stars + androvanta_stars))"
 
           jq -n \
             --arg stars "$total_stars" \
@@ -70,6 +105,7 @@ jobs:
               namedLogo: "github"
             }' > assets/total-project-stars.json
 
+          echo "GD Next stars: $gd_next_stars"
           echo "Weboscope stars: $weboscope_stars"
           echo "AndroVanta stars: $androvanta_stars"
           echo "Combined project stars: $total_stars"
