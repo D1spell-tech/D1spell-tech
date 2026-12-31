@@ -52,19 +52,38 @@ jobs:
               raise SystemExit("Could not locate the root SVG element.")
 
           opening_tag = svg[: opening_end + 1]
-          width_match = re.search(r'\\bwidth="(\\d+)"', opening_tag)
-          viewbox_match = re.search(r'\\bviewBox="([^"]+)"', opening_tag)
-          if width_match is None or width_match.group(1) != "467":
+
+          def get_attr(tag, name):
+              marker = f'{name}="'
+              start = tag.find(marker)
+              if start < 0:
+                  raise SystemExit(f"Missing SVG attribute: {name}")
+              start += len(marker)
+              end = tag.find('"', start)
+              if end < 0:
+                  raise SystemExit(f"Malformed SVG attribute: {name}")
+              return tag[start:end]
+
+          def set_attr(tag, name, value):
+              marker = f'{name}="'
+              start = tag.find(marker)
+              if start < 0:
+                  raise SystemExit(f"Missing SVG attribute: {name}")
+              start += len(marker)
+              end = tag.find('"', start)
+              if end < 0:
+                  raise SystemExit(f"Malformed SVG attribute: {name}")
+              return tag[:start] + value + tag[end:]
+
+          if get_attr(opening_tag, "width") != "467":
               raise SystemExit(f"Unexpected GitHub Stats SVG width: {opening_tag}")
-          if viewbox_match is None:
-              raise SystemExit(f"GitHub Stats SVG has no viewBox: {opening_tag}")
 
-          viewbox = viewbox_match.group(1).split()
+          viewbox = get_attr(opening_tag, "viewBox").split()
           if len(viewbox) != 4 or viewbox[:3] != ["0", "0", "467"]:
-              raise SystemExit(f"Unexpected GitHub Stats SVG viewBox: {viewbox_match.group(1)}")
+              raise SystemExit(f"Unexpected GitHub Stats SVG viewBox: {' '.join(viewbox)}")
 
-          opening_tag = re.sub(r'\\bheight="\\d+"', 'height="200"', opening_tag, count=1)
-          opening_tag = re.sub(r'\\bviewBox="0 0 467 [^"]+"', 'viewBox="0 0 467 200"', opening_tag, count=1)
+          opening_tag = set_attr(opening_tag, "height", "200")
+          opening_tag = set_attr(opening_tag, "viewBox", "0 0 467 200")
           svg = opening_tag + svg[opening_end + 1 :]
           path.write_text(svg, encoding="utf-8")
           print(f"Normalized GitHub Stats card from {viewbox[3]}px to 200px high")
