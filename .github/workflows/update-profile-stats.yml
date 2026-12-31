@@ -141,4 +141,5 @@ jobs:
           fi
 
           git commit -m "chore: update profile statistics"
+          git pull --rebase origin main
           git push
