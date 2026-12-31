@@ -70,7 +70,15 @@ Android-приложение для управления rooted LG webOS TV по
 ## 📊 Статистика GitHub
 
 <p align="center">
-  <img src="profile/github-stats.svg" alt="Статистика GitHub и общий рейтинг" width="33%" align="top" /><img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Языки по репозиториям" width="33%" align="top" /><img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Языки по коммитам" width="33%" align="top" />
+  <img src="profile/github-stats.svg" alt="Статистика GitHub и общий рейтинг" width="700" />
+</p>
+
+<p align="center">
+  <img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Языки по репозиториям" width="700" />
+</p>
+
+<p align="center">
+  <img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Языки по коммитам" width="700" />
 </p>
 
 ## 📫 Контакты
